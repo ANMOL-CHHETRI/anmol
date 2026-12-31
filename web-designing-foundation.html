@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Designing Foundation - Anmol Chhetri</title>
+    <meta name="description" content="Web Designing Foundation course notes, wireframes, GitHub links, and class resources by Mentor Anmol Chhetri.">
+    <meta name="author" content="Anmol Chhetri">
+
+    <!-- Favicon -->
+    <link rel="icon" href="logo.png" type="image/x-icon">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="course.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo-group">
+                    <img src="profile.jpg" alt="Anmol Chhetri" class="logo-avatar">
+                    <span class="logo-text">Anmol Chhetri</span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="index.html#about" class="nav-link nav-link-desktop">About</a>
+                    <a href="index.html#education" class="nav-link nav-link-desktop">Education</a>
+                    <a href="index.html#contact" class="nav-link nav-link-desktop">Contact</a>
+                    <a href="course.html" class="nav-back-btn" title="Return to Courses">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span class="back-text-full">All Courses</span>
+                        <span class="back-text-mobile">Courses</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container resource-hub-main">
+
+        <!-- Dark Course Header Banner -->
+        <section class="course-hero-banner" aria-label="Course Overview">
+            <div class="course-hero-bg-watermark" aria-hidden="true">
+                <span>H</span>
+                <span>C</span>
+                <span>J</span>
+                <span>W</span>
+            </div>
+            <div class="course-hero-content">
+                <div class="course-hero-left">
+                    <span class="resource-count-badge">
+                        <i class="fa-regular fa-file-lines"></i>
+                        <span id="totalResourceCount">13 Resources Available</span>
+                    </span>
+                    <h1 class="course-hero-title">Web Designing Foundation</h1>
+                    <p class="course-hero-mentor">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>Mentor: <strong>Anmol Chhetri</strong></span>
+                    </p>
+                </div>
+                <div class="course-hero-actions">
+                    <a href="course.html" class="hero-btn hero-btn-dark">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>All Notes</span>
+                    </a>
+                    <a href="#videos" class="hero-btn hero-btn-accent" id="watchVideosBtn">
+                        <i class="fa-solid fa-video"></i>
+                        <span>Watch Class Videos</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter & Search Bar -->
+        <section class="resource-toolbar" aria-label="Filter and search resources">
+            <div class="filter-pills" role="tablist" aria-label="Resource type filter">
+                <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+                    All (<span id="countAll">13</span>)
+                </button>
+                <button class="filter-pill" data-filter="file" role="tab" aria-selected="false">
+                    Files (<span id="countFiles">6</span>)
+                </button>
+                <button class="filter-pill" data-filter="link" role="tab" aria-selected="false">
+                    Links (<span id="countLinks">7</span>)
+                </button>
+            </div>
+
+            <div class="resource-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="text"
+                    id="resourceSearchInput"
+                    placeholder="Search notes & resources..."
+                    autocomplete="off"
+                    aria-label="Search notes and resources"
+                >
+            </div>
+        </section>
+
+        <!-- 2-Column Resource Cards Grid -->
+        <section class="resources-grid" id="resourcesGrid" aria-label="Course Resources">
+
+            <a href="#" class="resource-card" data-type="file" data-title="HTML Webpage Wireframe">
+                <div class="resource-icon icon-purple">
+                    <i class="fa-regular fa-image"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">HTML Webpage Wireframe</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> Mar 24, 2026</span>
+                        <span class="resource-tag tag-purple">PNG File</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="resource-card" data-type="link" data-title="Github Url HTML/CSS">
+                <div class="resource-icon icon-blue">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">Github Url HTML/CSS</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> Mar 27, 2026</span>
+                        <span class="resource-tag tag-blue">Reference Link</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="resource-card" data-type="link" data-title="Git & Github - Part 1">
+                <div class="resource-icon icon-blue">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">Git &amp; Github - Part 1</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> Apr 21, 2026</span>
+                        <span class="resource-tag tag-blue">Reference Link</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="resource-card" data-type="link" data-title="Git & Github - Part 2">
+                <div class="resource-icon icon-blue">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">Git &amp; Github - Part 2</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> Apr 21, 2026</span>
+                        <span class="resource-tag tag-blue">Reference Link</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="resource-card" data-type="link" data-title="Git & Github - Part 3">
+                <div class="resource-icon icon-blue">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">Git &amp; Github - Part 3</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> Apr 21, 2026</span>
+                        <span class="resource-tag tag-blue">Reference Link</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="#" class="resource-card" data-type="file" data-title="Responsive Layout Grid Diagram">
+                <div class="resource-icon icon-purple">
+                    <i class="fa-regular fa-image"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">Responsive Layout Grid Diagram</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> Apr 21, 2026</span>
+                        <span class="resource-tag tag-purple">PNG File</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer" class="resource-card" data-type="link" data-title="CSS Flexbox & Grid Guide">
+                <div class="resource-icon icon-blue">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">CSS Flexbox &amp; Grid Guide</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> May 04, 2026</span>
+                        <span class="resource-tag tag-blue">Reference Link</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="#" class="resource-card" data-type="file" data-title="CSS Box Model & Specificity Chart">
+                <div class="resource-icon icon-purple">
+                    <i class="fa-regular fa-image"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">CSS Box Model &amp; Specificity Chart</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> May 08, 2026</span>
+                        <span class="resource-tag tag-purple">PNG File</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="#" class="resource-card" data-type="file" data-title="Starter Project Config">
+                <div class="resource-icon icon-gray">
+                    <i class="fa-regular fa-file-code"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">Starter Project Config</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> May 08, 2026</span>
+                        <span class="resource-tag tag-gray">JSON File</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer" class="resource-card" data-type="link" data-title="Typography & Color Palette Links">
+                <div class="resource-icon icon-blue">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">Typography &amp; Color Palette Links</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> May 10, 2026</span>
+                        <span class="resource-tag tag-blue">Reference Link</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" class="resource-card" data-type="link" data-title="JavaScript Basics Course Content">
+                <div class="resource-icon icon-blue">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">JavaScript Basics Course Content</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> May 21, 2026</span>
+                        <span class="resource-tag tag-blue">Reference Link</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="#" class="resource-card" data-type="file" data-title="JS DOM Tree">
+                <div class="resource-icon icon-purple">
+                    <i class="fa-regular fa-image"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">JS DOM Tree</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> May 22, 2026</span>
+                        <span class="resource-tag tag-purple">PNG File</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <a href="#" class="resource-card" data-type="file" data-title="Responsive Breakpoints Cheat Sheet">
+                <div class="resource-icon icon-purple">
+                    <i class="fa-regular fa-image"></i>
+                </div>
+                <div class="resource-info">
+                    <h2 class="resource-title">Responsive Breakpoints Cheat Sheet</h2>
+                    <div class="resource-meta">
+                        <span class="resource-date"><i class="fa-regular fa-calendar"></i> Jun 07, 2026</span>
+                        <span class="resource-tag tag-purple">PNG File</span>
+                    </div>
+                </div>
+                <span class="resource-open-icon" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+        </section>
+
+        <p id="noResourcesMsg" class="no-resources-msg" style="display: none;">
+            No matching notes or resources found.
+        </p>
+
+    </main>
+
+    <script>
+        (function () {
+            const filterPills = document.querySelectorAll('.filter-pill');
+            const searchInput = document.getElementById('resourceSearchInput');
+            const cards = document.querySelectorAll('.resource-card');
+            const noResults = document.getElementById('noResourcesMsg');
+            let activeFilter = 'all';
+
+            function applyFilters() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const type = card.dataset.type;
+                    const title = (card.dataset.title || '').toLowerCase();
+                    const matchesType = activeFilter === 'all' || type === activeFilter;
+                    const matchesSearch = !query || title.includes(query);
+
+                    if (matchesType && matchesSearch) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    filterPills.forEach(p => {
+                        p.classList.remove('active');
+                        p.setAttribute('aria-selected', 'false');
+                    });
+                    pill.classList.add('active');
+                    pill.setAttribute('aria-selected', 'true');
+                    activeFilter = pill.dataset.filter;
+                    applyFilters();
+                });
+            });
+
+            searchInput.addEventListener('input', applyFilters);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Picture Generator (P.I.C.T.U.R.E. Framework) - Anmol Chhetri</title>
+    <meta name="description" content="Learn the P.I.C.T.U.R.E. prompting framework for AI image generation with real examples and troubleshooting tips by Anmol Chhetri.">
+    <meta name="author" content="Anmol Chhetri">
+
+    <!-- Favicon -->
+    <link rel="icon" href="logo.png" type="image/x-icon">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="course.css">
+    <style>
+        .ai-section {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .ai-section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .ai-section-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+        }
+
+        .picture-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .picture-item {
+            display: flex;
+            gap: 0.9rem;
+            padding: 1rem 1.1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            background: #f8fafc;
+        }
+
+        .picture-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .picture-letter {
+            width: 38px;
+            height: 38px;
+            border-radius: 0.55rem;
+            background: var(--primary-color);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .picture-body h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .picture-body p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            line-height: 1.55;
+        }
+
+        .copy-prompt-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--primary-color);
+            background: var(--primary-color);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .copy-prompt-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .comparison-card {
+            border: 1px solid var(--border-color);
+            border-radius: 0.85rem;
+            padding: 1.2rem;
+            background: #f8fafc;
+        }
+
+        .comparison-card.highlight {
+            background: var(--primary-light);
+            border-color: #bfdbfe;
+        }
+
+        .comparison-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            margin-bottom: 0.65rem;
+            background: var(--secondary-hover);
+            color: var(--text-color);
+        }
+
+        .comparison-card.highlight .comparison-badge {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .comparison-card p {
+            font-size: 0.875rem;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .problems-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .problems-table th,
+        .problems-table td {
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .problems-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .problems-tip {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.6rem;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .picture-grid,
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo-group">
+                    <img src="profile.jpg" alt="Anmol Chhetri" class="logo-avatar">
+                    <span class="logo-text">Anmol Chhetri</span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="index.html#about" class="nav-link nav-link-desktop">About</a>
+                    <a href="index.html#education" class="nav-link nav-link-desktop">Education</a>
+                    <a href="index.html#contact" class="nav-link nav-link-desktop">Contact</a>
+                    <a href="course.html" class="nav-back-btn" title="Return to Courses">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span class="back-text-full">All Courses</span>
+                        <span class="back-text-mobile">Courses</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container resource-hub-main">
+
+        <!-- Hero Banner -->
+        <section class="course-hero-banner" aria-label="AI Picture Generator Overview">
+            <div class="course-hero-bg-watermark" aria-hidden="true">
+                <span>P</span>
+                <span>I</span>
+                <span>C</span>
+                <span>T</span>
+            </div>
+            <div class="course-hero-content">
+                <div class="course-hero-left">
+                    <span class="resource-count-badge">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>P.I.C.T.U.R.E. Prompting Framework</span>
+                    </span>
+                    <h1 class="course-hero-title">AI Picture Generator Guide</h1>
+                    <p class="course-hero-mentor">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>Mentor: <strong>Anmol Chhetri</strong></span>
+                    </p>
+                </div>
+                <div class="course-hero-actions">
+                    <a href="course.html" class="hero-btn hero-btn-dark">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>All Courses</span>
+                    </a>
+                    <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-accent">
+                        <i class="fa-regular fa-image"></i>
+                        <span>Try in Gemini</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- P.I.C.T.U.R.E. Framework Example -->
+        <section class="ai-section" aria-label="P.I.C.T.U.R.E. Framework">
+            <div class="ai-section-header">
+                <div>
+                    <h2 class="ai-section-title">PROMPT (P.I.C.T.U.R.E.) Example</h2>
+                    <p class="ai-section-subtitle">Break down your image prompt into 7 structured parts for photorealistic, consistent results.</p>
+                </div>
+                <button type="button" class="copy-prompt-btn" id="copyPromptBtn">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy Full Prompt</span>
+                </button>
+            </div>
+
+            <div class="picture-grid" id="picturePromptGrid">
+                <div class="picture-item">
+                    <div class="picture-letter">P</div>
+                    <div class="picture-body">
+                        <h3>Photographic Style</h3>
+                        <p>Documentary editorial portrait photography in the style of Steve McCurry for National Geographic.</p>
+                    </div>
+                </div>
+
+                <div class="picture-item">
+                    <div class="picture-letter">C</div>
+                    <div class="picture-body">
+                        <h3>Camera Angle</h3>
+                        <p>Eye-level medium close-up, centered composition, subject looking directly at the camera, 85mm prime lens, shot at f/2.8 with shallow depth of field.</p>
+                    </div>
+                </div>
+
+                <div class="picture-item full-width">
+                    <div class="picture-letter">I</div>
+                    <div class="picture-body">
+                        <h3>Subject / Scene</h3>
+                        <p>An elderly Indian woman in her late 70s, weathered face with deep character lines, sun-kissed skin, warm knowing eyes looking directly into the camera. She is wearing a faded cotton sari in a rich maroon color with a simple gold border, a thin gold nose ring, small gold jhumka earrings, and a tiny red bindi. Her silver hair is pulled back neatly. Her weathered hands with visible knuckles and gold bangles rest on her lap holding a brass water pot.</p>
+                    </div>
+                </div>
+
+                <div class="picture-item">
+                    <div class="picture-letter">T</div>
+                    <div class="picture-body">
+                        <h3>Timing + Lighting</h3>
+                        <p>Late afternoon golden hour, soft warm natural side light.</p>
+                    </div>
+                </div>
+
+                <div class="picture-item">
+                    <div class="picture-letter">U</div>
+                    <div class="picture-body">
+                        <h3>Film / Texture</h3>
+                        <p>Shot on Kodak Ektachrome 100 slide film, subtle grain, rich saturated colors, ultra-sharp detail on every line and wrinkle, visible skin pores, cloth fibers of her sari clearly textured.</p>
+                    </div>
+                </div>
+
+                <div class="picture-item">
+                    <div class="picture-letter">R</div>
+                    <div class="picture-body">
+                        <h3>Render Style</h3>
+                        <p>Hyperrealistic, 8K resolution, tack-sharp focus on her eyes, natural color grading, editorial magazine-quality render, not stylized, not smoothed.</p>
+                    </div>
+                </div>
+
+                <div class="picture-item">
+                    <div class="picture-letter">E</div>
+                    <div class="picture-body">
+                        <h3>Extra Details</h3>
+                        <p>Background is a softly blurred rural Indian village home, mud wall, a small window with a brass pot on a shelf, warm earth tones throughout the frame.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What Changed? Comparison -->
+        <section class="ai-section" aria-label="Prompt Comparison">
+            <div class="ai-section-header">
+                <div>
+                    <h2 class="ai-section-title">What Changed? (Gemini / Nano Banana)</h2>
+                    <p class="ai-section-subtitle">Comparing a raw portrait, a normal prompt, and the structured P.I.C.T.U.R.E. technique.</p>
+                </div>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <span class="comparison-badge">Raw Image</span>
+                    <p>Unedited portrait, plain background, no cultural styling.</p>
+                </div>
+
+                <div class="comparison-card">
+                    <span class="comparison-badge">Normal Prompt</span>
+                    <p>“i want to make a namaste dhaka topi diwas poster by using above person, make this person wearing dhaka topi and doing namaste, size should be 1080 px height and 1080 px width, make sure quality is very clear”</p>
+                </div>
+
+                <div class="comparison-card highlight">
+                    <span class="comparison-badge">P.I.C.T.U.R.E. Technique</span>
+                    <p>Photographic front-facing medium shot using the subject wearing a patterned Dhaka topi and waistcoat along a quiet Nepali town lane. Shot at early sunrise timing with soft directional sunlight, carved wooden windows, warm shadows, sharp lens detail, and 1:1 ratio.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Problems & Fixes -->
+        <section class="ai-section" aria-label="Common Problems and Fixes">
+            <div class="ai-section-header">
+                <div>
+                    <h2 class="ai-section-title">Common Problems &amp; Quick Fixes</h2>
+                    <p class="ai-section-subtitle">What to adjust first when your generated image or video clip doesn’t look right.</p>
+                </div>
+            </div>
+
+            <table class="problems-table">
+                <thead>
+                    <tr>
+                        <th>Problem</th>
+                        <th>First thing to change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Character looks different</td>
+                        <td>Improve the character reference</td>
+                    </tr>
+                    <tr>
+                        <td>Action looks unnatural</td>
+                        <td>Simplify the action or starting pose</td>
+                    </tr>
+                    <tr>
+                        <td>Camera feels distracting</td>
+                        <td>Use a stationary camera</td>
+                    </tr>
+                    <tr>
+                        <td>Scenes do not connect</td>
+                        <td>Connect end frames and first frames</td>
+                    </tr>
+                    <tr>
+                        <td>Bad video clips</td>
+                        <td>Try 2–3 times</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="problems-tip">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Tip: Keep only 1 action per shot.</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© 2026 Anmol Chhetri. All rights reserved.</p>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/anmolchhetri" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.facebook.com/AnmolXettri.AC" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="index.html" title="Portfolio Home"><i class="fa-solid fa-house"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const copyBtn = document.getElementById('copyPromptBtn');
+            const items = document.querySelectorAll('#picturePromptGrid .picture-item p');
+            const fullPrompt = Array.from(items).map(p => p.textContent.trim()).join(' ');
+
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(fullPrompt).then(() => {
+                    const label = copyBtn.querySelector('span');
+                    label.textContent = 'Copied!';
+                    setTimeout(() => {
+                        label.textContent = 'Copy Full Prompt';
+                    }, 1800);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

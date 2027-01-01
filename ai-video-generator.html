@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Video Generator Guide - Anmol Chhetri</title>
+    <meta name="description" content="Common problems and quick fixes for AI video generation by Anmol Chhetri.">
+    <meta name="author" content="Anmol Chhetri">
+
+    <!-- Favicon -->
+    <link rel="icon" href="logo.png" type="image/x-icon">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="course.css">
+    <style>
+        .ai-section {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-section-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .ai-section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .ai-section-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+        }
+
+        .problems-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .problems-table th,
+        .problems-table td {
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .problems-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .problems-tip {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.6rem;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo-group">
+                    <img src="profile.jpg" alt="Anmol Chhetri" class="logo-avatar">
+                    <span class="logo-text">Anmol Chhetri</span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="index.html#about" class="nav-link nav-link-desktop">About</a>
+                    <a href="index.html#education" class="nav-link nav-link-desktop">Education</a>
+                    <a href="index.html#contact" class="nav-link nav-link-desktop">Contact</a>
+                    <a href="course.html" class="nav-back-btn" title="Return to Courses">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span class="back-text-full">All Courses</span>
+                        <span class="back-text-mobile">Courses</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container resource-hub-main">
+
+        <!-- Hero Banner -->
+        <section class="course-hero-banner" aria-label="AI Video Generator Overview">
+            <div class="course-hero-bg-watermark" aria-hidden="true">
+                <span>V</span>
+                <span>I</span>
+                <span>D</span>
+                <span>E</span>
+            </div>
+            <div class="course-hero-content">
+                <div class="course-hero-left">
+                    <span class="resource-count-badge">
+                        <i class="fa-solid fa-video"></i>
+                        <span>AI Video Troubleshooting</span>
+                    </span>
+                    <h1 class="course-hero-title">AI Video Generator Guide</h1>
+                    <p class="course-hero-mentor">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>Mentor: <strong>Anmol Chhetri</strong></span>
+                    </p>
+                </div>
+                <div class="course-hero-actions">
+                    <a href="course.html" class="hero-btn hero-btn-dark">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>All Courses</span>
+                    </a>
+                    <a href="https://runwayml.com/" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-accent">
+                        <i class="fa-solid fa-video"></i>
+                        <span>Try Runway</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Problems & Fixes -->
+        <section class="ai-section" aria-label="Common Problems and Fixes">
+            <div class="ai-section-header">
+                <h2 class="ai-section-title">Common Problems &amp; Quick Fixes</h2>
+                <p class="ai-section-subtitle">What to adjust first when your generated image or video clip doesn’t look right.</p>
+            </div>
+
+            <table class="problems-table">
+                <thead>
+                    <tr>
+                        <th>Problem</th>
+                        <th>First thing to change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Character looks different</td>
+                        <td>Improve the character reference</td>
+                    </tr>
+                    <tr>
+                        <td>Action looks unnatural</td>
+                        <td>Simplify the action or starting pose</td>
+                    </tr>
+                    <tr>
+                        <td>Camera feels distracting</td>
+                        <td>Use a stationary camera</td>
+                    </tr>
+                    <tr>
+                        <td>Scenes do not connect</td>
+                        <td>Connect end frames and first frames</td>
+                    </tr>
+                    <tr>
+                        <td>Bad video clips</td>
+                        <td>Try 2–3 times</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="problems-tip">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Tip: Keep only 1 action per shot.</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">© 2026 Anmol Chhetri. All rights reserved.</p>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/anmolchhetri" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.facebook.com/AnmolXettri.AC" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="index.html" title="Portfolio Home"><i class="fa-solid fa-house"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
